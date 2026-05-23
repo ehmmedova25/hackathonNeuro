@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Paperclip, Mic, ArrowUp, Search } from "lucide-react";
 
 const PLACEHOLDERS = [
-  "Find news about companies",
-  "Search by topic",
-  "Search by date range",
+  "Find news about AccessBank",
+  "Find SOCAR news on May 20",
+  "Find banking news between dates",
   "Find risky news",
+  "Search by keywords",
+  "Покажи новости про банки",
+  "اعرض أخبار البنوك",
+  "银行相关新闻",
 ];
 
 export default function ChatInput({
@@ -113,7 +117,7 @@ export default function ChatInput({
   if (isHero) return inner_jsx;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-30 pb-4 pt-6 bg-gradient-to-t from-[#F7F9FC] via-[#F7F9FC]/85 to-transparent">
+    <div className="fixed bottom-0 inset-x-0 z-30 pb-4 pt-6 bg-gradient-to-t from-[#F4F7FC] via-[#F4F7FC]/85 to-transparent">
       <div className="mx-auto max-w-3xl px-4">
         {inner_jsx}
         <p className="text-center text-[11px] text-muted-foreground mt-2">
