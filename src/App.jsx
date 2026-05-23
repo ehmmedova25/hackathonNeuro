@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import SearchInput from "./components/SearchInput.jsx";
 import NewsCard from "./components/NewsCard.jsx";
@@ -7,18 +7,10 @@ import SearchInsights from "./components/SearchInsights.jsx";
 import LoadingSkeleton from "./components/LoadingSkeleton.jsx";
 import EmptyState from "./components/EmptyState.jsx";
 import QuickActions from "./components/QuickActions.jsx";
-import { Building2, Tag, CalendarRange, ShieldAlert, Hash, Radio, Sparkles } from "lucide-react";
+import { TrendingUp, Sparkles } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL;
-
-const CHIPS = [
-  { label: "Company", icon: Building2 },
-  { label: "Topic", icon: Tag },
-  { label: "Dates", icon: CalendarRange },
-  { label: "Risk", icon: ShieldAlert },
-  { label: "Keywords", icon: Hash },
-  { label: "Sources", icon: Radio },
-];
+const TRENDING_URL = import.meta.env.VITE_TRENDING_URL;
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -27,7 +19,24 @@ export default function App() {
   const [results, setResults] = useState([]);
   const [keywords, setKeywords] = useState([]);
   const [insights, setInsights] = useState(null);
+  const [trending, setTrending] = useState([]);
   const [lastQuery, setLastQuery] = useState("");
+
+  useEffect(() => {
+    if (!TRENDING_URL) return;
+    let cancelled = false;
+    fetch(TRENDING_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        const list = data.trending || data.items || data.results || [];
+        if (Array.isArray(list)) setTrending(list);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function runSearch(text) {
     const q = (text ?? "").trim();
@@ -52,6 +61,7 @@ export default function App() {
       setResults(articles);
       setKeywords(data.keywords || []);
       setInsights(data.insights || null);
+      if (Array.isArray(data.trending)) setTrending(data.trending);
       setStatus(articles.length ? "success" : "empty");
     } catch {
       setStatus("error");
@@ -97,7 +107,7 @@ export default function App() {
             Search and explore thousands of news articles intelligently
           </h1>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
-            Search naturally by company, topic, date, keywords or trends.
+            Search naturally by topic, company, date, entities or trends.
           </p>
 
           <div className="mt-7 max-w-2xl mx-auto">
@@ -109,18 +119,31 @@ export default function App() {
               prefill={pendingPrefill}
               onPrefillConsumed={() => setPendingPrefill("")}
             />
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              {CHIPS.map(({ label, icon: Icon }) => (
-                <button
-                  key={label}
-                  onClick={() => setPendingPrefill(label + ": ")}
-                  className="nt-pill hover:text-primary hover:scale-[1.04]"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  {label}
-                </button>
-              ))}
-            </div>
+            {trending.length > 0 && (
+              <div className="mt-6 nt-fade-up">
+                <div className="flex items-center justify-center gap-1.5 mb-3 text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                  <TrendingUp className="w-3.5 h-3.5 text-primary" />
+                  Trending Searches
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {trending.map((t, i) => {
+                    const label = t?.label || t?.term || t?.name || String(t);
+                    return (
+                      <button
+                        key={`${label}-${i}`}
+                        onClick={() => {
+                          setPendingPrefill(label);
+                          runSearch(label);
+                        }}
+                        className="nt-pill hover:text-primary hover:scale-[1.04]"
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
