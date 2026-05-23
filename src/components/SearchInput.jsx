@@ -12,8 +12,7 @@ const PLACEHOLDERS = [
   "银行相关新闻",
 ];
 
-export default function ChatInput({
-  variant = "dock",
+export default function SearchInput({
   value,
   onChange,
   onSend,
@@ -27,6 +26,7 @@ export default function ChatInput({
   const set = (next) => (isControlled ? onChange?.(next) : setInner(next));
 
   const [phIndex, setPhIndex] = useState(0);
+  const [focused, setFocused] = useState(false);
   const taRef = useRef(null);
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function ChatInput({
     const el = taRef.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = Math.min(el.scrollHeight, 180) + "px";
+    el.style.height = Math.min(el.scrollHeight, 200) + "px";
   }, [v]);
 
   function submit() {
@@ -56,31 +56,21 @@ export default function ChatInput({
     set("");
   }
 
-  const isHero = variant === "hero";
-
-  const inner_jsx = (
+  return (
     <div
-      className={`nt-glass flex items-end gap-2 shadow-float ${
-        isHero ? "rounded-[24px] p-2.5 pl-4" : "rounded-[28px] p-2 pl-3"
+      className={`nt-glass flex items-end gap-2 rounded-[28px] p-2.5 pl-4 transition-shadow duration-300 ${
+        focused ? "shadow-[0_0_0_4px_rgba(59,130,246,0.12),0_18px_48px_rgba(20,30,60,0.10)]" : "shadow-float"
       }`}
     >
-      {isHero ? (
-        <Search className="w-5 h-5 text-muted-foreground shrink-0 mb-3" />
-      ) : (
-        <button
-          type="button"
-          aria-label="Attach"
-          className="shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-white/70 transition"
-        >
-          <Paperclip className="w-5 h-5" />
-        </button>
-      )}
+      <Search className="w-5 h-5 text-muted-foreground shrink-0 mb-3" />
 
       <textarea
         ref={taRef}
         rows={1}
         value={v}
         onChange={(e) => set(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
@@ -89,41 +79,33 @@ export default function ChatInput({
         }}
         placeholder={PLACEHOLDERS[phIndex]}
         dir="auto"
-        className="flex-1 resize-none bg-transparent outline-none px-2 py-2.5 text-[15px] leading-relaxed placeholder:text-muted-foreground/80 max-h-[180px]"
+        className="flex-1 resize-none bg-transparent outline-none px-1 py-2.5 text-[15px] leading-relaxed placeholder:text-muted-foreground/80 max-h-[200px]"
       />
 
-      {!isHero && (
-        <button
-          type="button"
-          aria-label="Voice"
-          className="shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-white/70 transition"
-        >
-          <Mic className="w-5 h-5" />
-        </button>
-      )}
+      <button
+        type="button"
+        aria-label="Attach"
+        className="shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-white/70 transition"
+      >
+        <Paperclip className="w-5 h-5" />
+      </button>
+      <button
+        type="button"
+        aria-label="Voice"
+        className="shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-white/70 transition"
+      >
+        <Mic className="w-5 h-5" />
+      </button>
 
       <button
         type="button"
         onClick={submit}
         disabled={!v.trim() || loading}
         aria-label="Send"
-        className="shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-accent text-white shadow-soft hover:shadow-float transition disabled:opacity-40 disabled:cursor-not-allowed"
+        className="shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center bg-gradient-to-br from-primary to-accent text-white shadow-soft hover:shadow-float hover:scale-[1.03] transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
       >
         <ArrowUp className="w-5 h-5" strokeWidth={2.4} />
       </button>
-    </div>
-  );
-
-  if (isHero) return inner_jsx;
-
-  return (
-    <div className="fixed bottom-0 inset-x-0 z-30 pb-4 pt-6 bg-gradient-to-t from-[#F4F7FC] via-[#F4F7FC]/85 to-transparent">
-      <div className="mx-auto max-w-3xl px-4">
-        {inner_jsx}
-        <p className="text-center text-[11px] text-muted-foreground mt-2">
-          Neurotime can make mistakes. Verify important information.
-        </p>
-      </div>
     </div>
   );
 }
