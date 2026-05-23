@@ -117,7 +117,7 @@ export default function ChatInput({
   if (isHero) return inner_jsx;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-30 pb-4 pt-6 bg-gradient-to-t from-[#F7F9FC] via-[#F7F9FC]/85 to-transparent">
+    <div className="fixed bottom-0 inset-x-0 z-30 pb-4 pt-6 bg-gradient-to-t from-[#F4F7FC] via-[#F4F7FC]/85 to-transparent">
       <div className="mx-auto max-w-3xl px-4">
         {inner_jsx}
         <p className="text-center text-[11px] text-muted-foreground mt-2">
