@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Header from "./components/Header.jsx";
-import ChatInput from "./components/ChatInput.jsx";
+import SearchInput from "./components/SearchInput.jsx";
 import NewsCard from "./components/NewsCard.jsx";
 import KeywordsSection from "./components/KeywordsSection.jsx";
 import SearchInsights from "./components/SearchInsights.jsx";
@@ -86,7 +86,7 @@ export default function App() {
       <div className="nt-bg" aria-hidden />
       <Header />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 pt-28 pb-40">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 pt-28 pb-16">
         {/* Hero */}
         <section className="text-center pt-6 md:pt-10 nt-fade-up">
           <div className="inline-flex items-center gap-1.5 nt-glass rounded-full px-3.5 py-1.5 text-[11px] text-muted-foreground mb-5">
@@ -97,12 +97,11 @@ export default function App() {
             Search and explore thousands of news articles intelligently
           </h1>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
-            Search naturally by topic, company, dates, entities or trends.
+            Search naturally by company, topic, date, keywords or trends.
           </p>
 
           <div className="mt-7 max-w-2xl mx-auto">
-            <ChatInput
-              variant="hero"
+            <SearchInput
               value={query}
               onChange={setQuery}
               onSend={runSearch}
@@ -142,14 +141,6 @@ export default function App() {
           </aside>
         </section>
       </main>
-
-      <ChatInput
-        variant="dock"
-        onSend={runSearch}
-        loading={status === "loading"}
-        prefill={pendingPrefill}
-        onPrefillConsumed={() => setPendingPrefill("")}
-      />
     </div>
   );
 }
