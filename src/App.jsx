@@ -107,7 +107,7 @@ export default function App() {
             Search and explore thousands of news articles intelligently
           </h1>
           <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
-            Search naturally by company, topic, date, keywords or trends.
+            Search naturally by topic, company, date, entities or trends.
           </p>
 
           <div className="mt-7 max-w-2xl mx-auto">
