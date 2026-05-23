@@ -119,18 +119,31 @@ export default function App() {
               prefill={pendingPrefill}
               onPrefillConsumed={() => setPendingPrefill("")}
             />
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              {CHIPS.map(({ label, icon: Icon }) => (
-                <button
-                  key={label}
-                  onClick={() => setPendingPrefill(label + ": ")}
-                  className="nt-pill hover:text-primary hover:scale-[1.04]"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  {label}
-                </button>
-              ))}
-            </div>
+            {trending.length > 0 && (
+              <div className="mt-6 nt-fade-up">
+                <div className="flex items-center justify-center gap-1.5 mb-3 text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                  <TrendingUp className="w-3.5 h-3.5 text-primary" />
+                  Trending Searches
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {trending.map((t, i) => {
+                    const label = t?.label || t?.term || t?.name || String(t);
+                    return (
+                      <button
+                        key={`${label}-${i}`}
+                        onClick={() => {
+                          setPendingPrefill(label);
+                          runSearch(label);
+                        }}
+                        className="nt-pill hover:text-primary hover:scale-[1.04]"
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
