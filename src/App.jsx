@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Header from "./components/Header.jsx";
-import ChatInput from "./components/ChatInput.jsx";
+import SearchInput from "./components/SearchInput.jsx";
 import NewsCard from "./components/NewsCard.jsx";
 import KeywordsSection from "./components/KeywordsSection.jsx";
 import SearchInsights from "./components/SearchInsights.jsx";
