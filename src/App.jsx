@@ -61,6 +61,7 @@ export default function App() {
       setResults(articles);
       setKeywords(data.keywords || []);
       setInsights(data.insights || null);
+      if (Array.isArray(data.trending)) setTrending(data.trending);
       setStatus(articles.length ? "success" : "empty");
     } catch {
       setStatus("error");
