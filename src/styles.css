@@ -92,13 +92,13 @@
 }
 .nt-bg::before {
   width: 520px; height: 520px;
-  background: linear-gradient(135deg, #c7d2fe, #a5f3fc);
+  background: linear-gradient(135deg, #c7d8fe, #ddd0ff);
   top: -120px; left: -120px;
   animation: nt-float 18s ease-in-out infinite;
 }
 .nt-bg::after {
   width: 480px; height: 480px;
-  background: linear-gradient(135deg, #fbcfe8, #c7d2fe);
+  background: linear-gradient(135deg, #e0d4ff, #c7d8fe);
   bottom: -140px; right: -120px;
   animation: nt-float 22s ease-in-out infinite reverse;
 }
