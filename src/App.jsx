@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import SearchInput from "./components/SearchInput.jsx";
 import NewsCard from "./components/NewsCard.jsx";
@@ -7,18 +7,10 @@ import SearchInsights from "./components/SearchInsights.jsx";
 import LoadingSkeleton from "./components/LoadingSkeleton.jsx";
 import EmptyState from "./components/EmptyState.jsx";
 import QuickActions from "./components/QuickActions.jsx";
-import { Building2, Tag, CalendarRange, ShieldAlert, Hash, Radio, Sparkles } from "lucide-react";
+import { TrendingUp, Sparkles } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL;
-
-const CHIPS = [
-  { label: "Company", icon: Building2 },
-  { label: "Topic", icon: Tag },
-  { label: "Dates", icon: CalendarRange },
-  { label: "Risk", icon: ShieldAlert },
-  { label: "Keywords", icon: Hash },
-  { label: "Sources", icon: Radio },
-];
+const TRENDING_URL = import.meta.env.VITE_TRENDING_URL;
 
 export default function App() {
   const [query, setQuery] = useState("");
