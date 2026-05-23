@@ -9,8 +9,18 @@ import EmptyState from "./components/EmptyState.jsx";
 import QuickActions from "./components/QuickActions.jsx";
 import { TrendingUp, Sparkles } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL;
-const TRENDING_URL = import.meta.env.VITE_TRENDING_URL;
+const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
+
+function normalize(data) {
+  if (!data) return { articles: [], keywords: [], insights: null, trending: [] };
+  if (Array.isArray(data)) return { articles: data, keywords: [], insights: null, trending: [] };
+  return {
+    articles: data.articles || data.results || data.news || data.items || [],
+    keywords: data.keywords || data.entities || [],
+    insights: data.insights || null,
+    trending: Array.isArray(data.trending) ? data.trending : [],
+  };
+}
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -22,17 +32,22 @@ export default function App() {
   const [trending, setTrending] = useState([]);
   const [lastQuery, setLastQuery] = useState("");
 
+  // Initial feed: GET /news?limit=20
   useEffect(() => {
-    if (!TRENDING_URL) return;
     let cancelled = false;
-    fetch(TRENDING_URL)
-      .then((r) => (r.ok ? r.json() : null))
+    setStatus("loading");
+    fetch(`${API_BASE}/news?limit=20`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((data) => {
-        if (cancelled || !data) return;
-        const list = data.trending || data.items || data.results || [];
-        if (Array.isArray(list)) setTrending(list);
+        if (cancelled) return;
+        const n = normalize(data);
+        setResults(n.articles);
+        setKeywords(n.keywords);
+        setInsights(n.insights);
+        if (n.trending.length) setTrending(n.trending);
+        setStatus(n.articles.length ? "success" : "empty");
       })
-      .catch(() => {});
+      .catch(() => !cancelled && setStatus("error"));
     return () => {
       cancelled = true;
     };
@@ -43,26 +58,16 @@ export default function App() {
     if (!q) return;
     setLastQuery(q);
     setStatus("loading");
-
-    if (!API_URL) {
-      setTimeout(() => setStatus("error"), 600);
-      return;
-    }
-
     try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: q }),
-      });
+      const res = await fetch(`${API_BASE}/search?query=${encodeURIComponent(q)}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      const articles = data.articles || data.results || [];
-      setResults(articles);
-      setKeywords(data.keywords || []);
-      setInsights(data.insights || null);
-      if (Array.isArray(data.trending)) setTrending(data.trending);
-      setStatus(articles.length ? "success" : "empty");
+      const n = normalize(data);
+      setResults(n.articles);
+      setKeywords(n.keywords);
+      setInsights(n.insights);
+      if (n.trending.length) setTrending(n.trending);
+      setStatus(n.articles.length ? "success" : "empty");
     } catch {
       setStatus("error");
     }
