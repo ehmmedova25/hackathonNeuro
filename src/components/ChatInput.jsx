@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Paperclip, Mic, ArrowUp, Search } from "lucide-react";
 
 const PLACEHOLDERS = [
-  "Find news about companies",
-  "Search by topic",
-  "Search by date range",
+  "Find news about AccessBank",
+  "Find SOCAR news on May 20",
+  "Find banking news between dates",
   "Find risky news",
+  "Search by keywords",
+  "Покажи новости про банки",
+  "اعرض أخبار البنوك",
+  "银行相关新闻",
 ];
 
 export default function ChatInput({
