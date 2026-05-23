@@ -19,7 +19,24 @@ export default function App() {
   const [results, setResults] = useState([]);
   const [keywords, setKeywords] = useState([]);
   const [insights, setInsights] = useState(null);
+  const [trending, setTrending] = useState([]);
   const [lastQuery, setLastQuery] = useState("");
+
+  useEffect(() => {
+    if (!TRENDING_URL) return;
+    let cancelled = false;
+    fetch(TRENDING_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        const list = data.trending || data.items || data.results || [];
+        if (Array.isArray(list)) setTrending(list);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function runSearch(text) {
     const q = (text ?? "").trim();
