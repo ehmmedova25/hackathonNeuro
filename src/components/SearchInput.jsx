@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Paperclip, Mic, ArrowUp, Search } from "lucide-react";
 
 const PLACEHOLDERS = [
-  "Find news about AccessBank",
-  "Find SOCAR news on May 20",
-  "Find banking news between dates",
+  "Find news about companies",
+  "Find news between dates",
+  "Find economy-related news",
   "Find risky news",
   "Search by keywords",
   "Покажи новости про банки",
